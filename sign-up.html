@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنشاء حساب - Eye Talk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="login-page" id="registerPage">
+    <div class="login-container">
+      <div class="login-logo">
+        <img src="logo.png" alt="logo" />
+      </div>
+
+      <h2>تسجيل بيانات المريض</h2>
+
+      <form id="registerForm">
+        <!-- ✅ بيانات المريض -->
+        <input type="text" id="fullName" placeholder="الاسم الكامل" required />
+        <input type="number" id="age" placeholder="العمر" required />
+
+        <select id="gender" required>
+          <option value="">الجنس</option>
+          <option value="ذكر">ذكر</option>
+          <option value="أنثى">أنثى</option>
+        </select>
+
+        <input type="text" id="medicalCondition" placeholder="الحالة المرضية" required />
+
+        <select id="mobilityLevel" required>
+          <option value="">مستوى التحكم الحركي</option>
+          <option value="العين فقط">العين فقط</option>
+          <option value="جزئي بالرأس">جزئي بالرأس</option>
+        </select>
+
+        <h2>بيانات المساعد</h2>
+        <input type="text" id="assistantName" placeholder="اسم المساعد" required />
+        <input type="tel" id="assistantPhone" placeholder="رقم الجوال" required />
+
+        <select id="emergencyAlerts" required>
+          <option value="">استقبال إشعارات الطوارئ؟</option>
+          <option value="نعم">نعم</option>
+          <option value="لا">لا</option>
+        </select>
+
+        <h2>بيانات الحساب</h2>
+        <input type="email" id="regEmail" placeholder="البريد الإلكتروني" required />
+        <input type="password" id="regPassword" placeholder="كلمة المرور" required />
+
+        <button type="submit">حفظ البيانات</button>
+      </form>
+
+      <p class="register-text">
+        هل لديك حساب؟ <a href="login.html">تسجيل دخول</a>
+      </p>
+      <small style="color:#777; font-size:13px;">
+        بالتسجيل أنت توافق على سياسة الخصوصية والاستخدام.
+      </small>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    import { getFirestore, setDoc, doc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBGtwVSod4bZ13hH7ZJLAOW0xPbKmzJEw",
+      authDomain: "eyetalk-96125.firebaseapp.com",
+      projectId: "eyetalk-96125",
+      storageBucket: "eyetalk-96125.appspot.com",
+      messagingSenderId: "663319806538",
+      appId: "1:663319806538:web:e93e47829d0cb4eba4dcb3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const registerForm = document.querySelector("#registerForm");
+
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("regEmail").value;
+        const password = document.getElementById("regPassword").value;
+
+        // بيانات المريض
+        const fullName = document.getElementById("fullName").value;
+        const age = document.getElementById("age").value;
+        const gender = document.getElementById("gender").value;
+        const medicalCondition = document.getElementById("medicalCondition").value;
+        const mobilityLevel = document.getElementById("mobilityLevel").value;
+
+        // بيانات المساعد
+        const assistantName = document.getElementById("assistantName").value;
+        const assistantPhone = document.getElementById("assistantPhone").value;
+        const emergencyAlerts = document.getElementById("emergencyAlerts").value;
+
+        try {
+          // إنشاء الحساب
+          const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+          const user = userCredential.user;
+
+          // تخزين البيانات في Firestore
+          await setDoc(doc(db, "patients", user.uid), {
+            fullName,
+            age,
+            gender,
+            medicalCondition,
+            mobilityLevel,
+            assistantName,
+            assistantPhone,
+            emergencyAlerts,
+            email
+          });
+
+          alert("تم إنشاء الحساب وحفظ البيانات بنجاح 🎉");
+          window.location.href = "index.html";
+
+        } catch (error) {
+          alert("فشل إنشاء الحساب: " + error.message);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة الأيقونات</title>
+  <!-- ربط ملف التنسيق الخارجي -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>إدارة الأيقونات</h1>
+
+  <!-- ✅ إضافة أيقونة -->
+  <form id="icon-form">
+    <label>النص:</label>
+    <input type="text" id="icon-text" required>
+    <label>الإيموجي:</label>
+    <input type="text" id="icon-emoji" maxlength="2" required>
+    <button type="submit">➕ إضافة</button>
+  </form>
+
+  <h2>الأيقونات الحالية</h2>
+  <div id="icons-list"></div>
+
+  <a href="index.html"><button>🔙 رجوع للصفحة الرئيسية</button></a>
+
+  <script>
+    // ✅ الأيقونات الأساسية (ممكن تعديلها)
+    let defaultIcons = JSON.parse(localStorage.getItem("defaultIcons")) || [
+      { emoji: "🍽️", text: "أريد الطعام" },
+      { emoji: "💧", text: "أريد الماء" },
+      { emoji: "🚗", text: "أريد التنزه" },
+      { emoji: "🚻", text: "أريد الحمام" },
+      { emoji: "🚨", text: "حالة طارئة" }
+    ];
+
+    // ✅ الأيقونات المضافة
+    let savedIcons = JSON.parse(localStorage.getItem("icons")) || [];
+
+    // ✅ عرض الأيقونات مع إمكانية التعديل
+    function renderIcons() {
+      const container = document.getElementById("icons-list");
+      container.innerHTML = "";
+
+      let icons = [...defaultIcons, ...savedIcons];
+
+      icons.forEach((icon, index) => {
+        let div = document.createElement("div");
+        div.className = "icon-row";
+
+        // إدخال الإيموجي
+        let emojiInput = document.createElement("input");
+        emojiInput.value = icon.emoji;
+
+        // إدخال النص
+        let textInput = document.createElement("input");
+        textInput.value = icon.text;
+
+        // زر حفظ
+        let saveBtn = document.createElement("button");
+        saveBtn.textContent = "💾 حفظ";
+        saveBtn.onclick = () => {
+          if (index < defaultIcons.length) {
+            defaultIcons[index] = { emoji: emojiInput.value, text: textInput.value };
+            localStorage.setItem("defaultIcons", JSON.stringify(defaultIcons));
+          } else {
+            savedIcons[index - defaultIcons.length] = { emoji: emojiInput.value, text: textInput.value };
+            localStorage.setItem("icons", JSON.stringify(savedIcons));
+          }
+          renderIcons();
+        };
+
+        // زر حذف (للمضافة فقط)
+        if (index >= defaultIcons.length) {
+          let deleteBtn = document.createElement("button");
+          deleteBtn.textContent = "❌ حذف";
+          deleteBtn.onclick = () => {
+            savedIcons.splice(index - defaultIcons.length, 1);
+            localStorage.setItem("icons", JSON.stringify(savedIcons));
+            renderIcons();
+          };
+          div.appendChild(deleteBtn);
+        }
+
+        div.appendChild(emojiInput);
+        div.appendChild(textInput);
+        div.appendChild(saveBtn);
+
+        container.appendChild(div);
+      });
+    }
+
+    renderIcons();
+
+    // ✅ إضافة أيقونة جديدة
+    document.getElementById("icon-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const text = document.getElementById("icon-text").value.trim();
+      const emoji = document.getElementById("icon-emoji").value.trim();
+
+      if (!text || !emoji) return;
+
+      if (savedIcons.length >= 5) {
+        alert("لا يمكنك إضافة أكثر من 5 أيقونات إضافية. عدّل أو احذف واحدة أولاً.");
+        return;
+      }
+
+      savedIcons.push({ text, emoji });
+      localStorage.setItem("icons", JSON.stringify(savedIcons));
+      renderIcons();
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

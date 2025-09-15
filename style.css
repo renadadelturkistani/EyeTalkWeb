@@ -1,0 +1,678 @@
+/* ✅ إعداد الصفحة */
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(135deg, #f0f9ff, #e0f7fa);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ✅ الهيدر العلوي */
+header {
+  background: linear-gradient(90deg, #00b4db, #0083b0);
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ✅ شعار التطبيق */
+.logo img {
+  height: 65px;
+  animation: logoMove 1.5s ease forwards;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+}
+
+/* ✅ حركة الشعار */
+@keyframes logoMove {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ✅ أيقونة الشرطات (القائمة الجانبية) */
+.menu-toggle {
+  cursor: pointer;
+  transition: 0.3s;
+}
+.menu-toggle:hover {
+  transform: scale(1.2);
+}
+.menu-toggle div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 4px;
+  border-radius: 2px;
+}
+
+/* ✅ الشريط الجانبي */
+.sidebar {
+  position: fixed;
+  right: -280px;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  background: linear-gradient(180deg, #74ebd5, #9face6);
+  padding: 20px;
+  transition: right 0.4s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar.active {
+  right: 0;
+  box-shadow: -4px 0 15px rgba(0,0,0,0.2);
+}
+
+/* ✅ صورة المستخدم */
+.sidebar .profile {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.sidebar .profile img {
+  width: 80px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.sidebar .profile h3 {
+  margin: 0;
+  color: #fff;
+}
+
+/* ✅ روابط التنقل */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  text-align: center;
+}
+.sidebar ul li {
+  margin: 12px 0;
+}
+.sidebar ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.sidebar ul li a:hover {
+  color: #333;
+  background: rgba(255,255,255,0.6);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+/* ✅ الأزرار */
+.sidebar .actions {
+  margin-top: 30px;
+  width: 100%;
+}
+.sidebar .actions button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: 0.3s;
+}
+.sidebar .actions button:hover {
+  transform: translateY(-3px);
+}
+.add-icon {
+  background: linear-gradient(90deg, #ff9966, #ff5e62);
+  color: white;
+}
+.logout {
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  color: white;
+}
+
+/* ✅ المحتوى الرئيسي */
+.main-content {
+  text-align: center;
+  padding: 30px 20px;
+  animation: fadeInUp 1s ease;
+}
+@keyframes fadeInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ✅ سهم تتبع العين */
+#gazeArrow {
+  position: fixed;
+  font-size: 35px;
+  z-index: 999;
+  pointer-events: none;
+  transition: top 0.1s, left 0.1s, transform 0.2s;
+  color: #007acc;
+}
+
+/* ✅ الأيقونات */
+#iconsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+  padding: 10px;
+}
+.icon {
+  background: linear-gradient(145deg, #d0f0ff, #a3e4ff);
+  width: 180px;
+  height: 180px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-weight: bold;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  text-align: center;
+  font-size: 18px;
+}
+.icon:hover {
+  transform: scale(1.07);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* ✅ أيقونة الطوارئ */
+.icon.emergency {
+  background: linear-gradient(145deg, #ff4d4d, #cc0000);
+  color: white;
+}
+
+/* ⭐ تفعيل عند النظر */
+.icon.active {
+  background: linear-gradient(145deg, #007acc, #005f9e) !important;
+  color: white;
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(0, 123, 204, 0.6);
+  transition: 0.3s;
+}
+
+/* ✅ شاشة الترحيب */
+.splash-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.splash-logo {
+  width: 120px;
+  margin-bottom: 20px;
+  animation: zoomIn 1.5s ease;
+}
+.welcome-text {
+  font-size: 24px;
+  color: #007acc;
+  animation: fadeIn 2s ease;
+}
+@keyframes zoomIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ✅ صفحة تسجيل الدخول */
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+}
+.login-container {
+  width: 100%;
+  max-width: 350px;
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeInUp 1.2s ease;
+}
+.login-logo img {
+  width: 90px;
+  margin-bottom: 15px;
+}
+.login-container h2 {
+  color: #007acc;
+  margin-bottom: 20px;
+}
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.login-container input:focus {
+  border-color: #007acc;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 123, 204, 0.3);
+}
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #007acc, #005fa3);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.login-container button:hover {
+  background: linear-gradient(90deg, #005fa3, #004080);
+}
+.forgot-link {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #007acc;
+  text-decoration: none;
+}
+.register-text {
+  font-size: 14px;
+  color: #666;
+}
+.register-text a {
+  color: #007acc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ✅ زر الرجوع */
+.go-arrow {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  font-size: 40px;
+  background: linear-gradient(135deg, #007acc, #005fa3);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: 0.3s;
+  z-index: 999;
+}
+.go-arrow:hover {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+
+/* ✅ فيديو WebGazer */
+#webgazerVideoFeed {
+  justify-content: center;
+
+
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 15px;
+
+}
+
+/* ✅ الحاوية */
+#registerPage .login-container {
+  max-width: 380px;
+  padding: 20px;
+}
+
+/* ✅ العناوين */
+#registerPage h2 {
+  font-size: 18px;
+  margin: 10px 0;
+  text-align: right;
+  color: #ff7043;
+}
+
+/* ✅ الحقول */
+#registerPage form input,
+#registerPage form select {
+  width: 100%;
+  padding: 8px 10px;
+  margin: 6px 0;
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  background: #f1f5f9;
+  transition: 0.3s;
+}
+#registerPage form input:focus,
+#registerPage form select:focus {
+  outline: none;
+  background: #e0f2fe;
+  box-shadow: 0 0 5px rgba(0,123,204,0.3);
+}
+
+/* ✅ زر الحفظ */
+#registerPage form button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  font-size: 15px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00b4db, #0083b0);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+#registerPage form button:hover {
+  background: linear-gradient(90deg, #0083b0, #005f9e);
+  transform: translateY(-2px);
+}
+
+/* ✅ النصوص */
+#registerPage .register-text {
+  font-size: 13px;
+  margin-top: 10px;
+}
+#registerPage .register-text a {
+  color: #007acc;
+  font-weight: bold;
+  text-decoration: none;
+}
+#registerPage .register-text a:hover {
+  text-decoration: underline;
+}
+
+/* ✅ شبكة صفين للحقول */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+
+/* ✅ صفحة الإعدادات */
+.settings-page {
+  max-width: 350px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.settings-page h2 {
+  color: #00aacc;
+  margin-bottom: 20px;
+}
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #a3e4ff;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* ✅ زر الحفظ */
+#saveSettings {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #00aacc;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#saveSettings:hover {
+  background: #007799;
+}
+
+/* ✅ السويتش */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 34px;
+  transition: 0.3s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+input:checked + .slider {
+  background-color: #007acc;
+}
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* ✅ الوضع الليلي */
+body.dark-mode {
+  background: #222;
+  color: #fff;
+}
+body.dark-mode .settings-page {
+  background: #333;
+  color: #fff;
+}
+body.dark-mode .setting-item {
+  background: #555;
+}
+
+/* ✅ حجم النص */
+body.text-small { font-size: 12px; }
+body.text-medium { font-size: 16px; }
+body.text-large { font-size: 20px; }
+
+
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #007acc;
+  text-decoration: none;
+  font-weight: bold;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: #e0f2fe;
+}
+
+
+/* ✅ صفحة "عن التطبيق" */
+.about-page {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: 'Cairo', sans-serif;
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* العنوان */
+.about-page h2 {
+  text-align: center;
+  color: #00aacc;
+  margin-bottom: 15px;
+}
+
+/* العناوين الفرعية */
+.about-page h3 {
+  color: #007acc;
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+/* النصوص */
+.about-page p {
+  color: #333;
+  font-size: 15px;
+}
+.about-page .brand {
+  color: #00aacc;
+  font-weight: bold;
+}
+
+/* القوائم */
+.about-page ul {
+  list-style: none;
+  padding: 0;
+}
+.about-page ul li {
+  margin: 6px 0;
+  padding-right: 18px;
+  position: relative;
+}
+.about-page ul li::before {
+  content: "•";
+  position: absolute;
+  right: 0;
+  color: #00aacc;
+  font-weight: bold;
+}
+
+/* الملاحظة في الأسفل */
+.footer-note {
+  text-align: center;
+  color: #00aacc;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+/* زر الرجوع */
+.back-btn {
+  display: inline-block;
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: #007acc;
+  text-decoration: none;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: #e0f2fe;
+}
+
+
+
+
+/* ✅ صفحة تواصل معنا */
+.contact-page {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: 'Cairo', sans-serif;
+}
+
+.contact-page h2 {
+  color: #00aacc;
+  margin-bottom: 20px;
+}
+
+/* الحقول */
+.contact-page input,
+.contact-page textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f9f9f9;
+  transition: 0.3s;
+}
+.contact-page input:focus,
+.contact-page textarea:focus {
+  outline: none;
+  border-color: #00aacc;
+  background: #eefcff;
+}
+
+/* النص */
+.contact-note {
+  font-size: 14px;
+  color: #007acc;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+/* زر الإرسال */
+.contact-page button {
+  width: 100%;
+  padding: 12px;
+  background: #00aacc;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.contact-page button:hover {
+  background: #007799;
+}
+
+
+

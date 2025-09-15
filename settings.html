@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإعدادات - Eye Talk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a href="index.html" class="back-btn">⬅ رجوع</a>
+<h2>الإعدادات</h2>
+
+  <div class="settings-page">
+    <h2>الإعدادات</h2>
+
+    <!-- ✅ الوضع الليلي -->
+    <div class="setting-item">
+      <label class="switch">
+        <input type="checkbox" id="darkModeToggle">
+        <span class="slider"></span>
+      </label>
+      <span>الوضع الليلي</span>
+    </div>
+
+    <!-- ✅ حجم النص -->
+    <div class="setting-item">
+      <label for="textSize">حجم النص</label>
+      <select id="textSize">
+        <option value="small">صغير</option>
+        <option value="medium" selected>عادي</option>
+        <option value="large">كبير</option>
+      </select>
+    </div>
+
+    <!-- ✅ التحكم بالصوت -->
+    <div class="setting-item">
+      <label class="switch">
+        <input type="checkbox" id="voiceControlToggle">
+        <span class="slider"></span>
+      </label>
+      <span>التحكم بالصوت</span>
+    </div>
+
+    <!-- ✅ زر الحفظ -->
+    <button id="saveSettings">تم</button>
+  </div>
+
+  <script>
+    // تحميل الإعدادات المخزنة
+    document.addEventListener("DOMContentLoaded", () => {
+      const darkModeToggle = document.getElementById("darkModeToggle");
+      const textSize = document.getElementById("textSize");
+      const voiceControlToggle = document.getElementById("voiceControlToggle");
+
+      // استرجاع الإعدادات
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+        darkModeToggle.checked = true;
+      }
+      if (localStorage.getItem("textSize")) {
+        textSize.value = localStorage.getItem("textSize");
+        document.body.classList.add(`text-${textSize.value}`);
+      }
+      if (localStorage.getItem("voiceControl") === "true") {
+        voiceControlToggle.checked = true;
+      }
+
+      // زر الحفظ
+      document.getElementById("saveSettings").addEventListener("click", () => {
+        // الوضع الليلي
+        if (darkModeToggle.checked) {
+          document.body.classList.add("dark-mode");
+          localStorage.setItem("darkMode", "true");
+        } else {
+          document.body.classList.remove("dark-mode");
+          localStorage.setItem("darkMode", "false");
+        }
+
+        // حجم النص
+        document.body.classList.remove("text-small", "text-medium", "text-large");
+        document.body.classList.add(`text-${textSize.value}`);
+        localStorage.setItem("textSize", textSize.value);
+
+        // التحكم بالصوت
+        localStorage.setItem("voiceControl", voiceControlToggle.checked);
+
+        alert("تم حفظ الإعدادات ✅");
+      });
+    });
+  </script>
+
+</body>
+</html>

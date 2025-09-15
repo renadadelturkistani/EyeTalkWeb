@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الصفحة الرئيسية - Eye Talk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="menu-toggle" onclick="toggleSidebar()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <h1 class="page-title">الصفحة الرئيسية</h1>
+    <div class="logo">
+      <img src="logo.png" alt="Logo" id="main-logo" />
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="profile">
+      <img src="user.png" alt="User" />
+      <h3>القائمة</h3>
+    </div>
+    <ul>
+      <li><a href="#">الصفحة الرئيسية</a></li>
+      <li><a href="settings.html">الإعدادات</a></li>
+      <li><a href="about.html">عن التطبيق</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+    <div class="actions">
+      <a href="manage.html">
+        <button class="add-icon">➕ إضافة أيقونات</button>
+      </a>
+      <button class="logout" onclick="window.location.href='login.html'">🔚 تسجيل خروج</button>
+
+      
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <h2 id="main-instruction">انظر إلى ما تريد قوله</h2>
+
+    <!-- Camera & Eye Tracking Box -->
+    <div id="videoContainer">
+      <video id="webgazerVideo" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+      <div id="gazeArrow">⬆️</div>
+    </div>
+
+    <!-- Icons Section -->
+    <div id="iconsContainer">
+      <div class="icon" data-text="أريد الطعام">🍽️<br>أريد الطعام</div>
+      <div class="icon" data-text="أريد الماء">💧<br>أريد الماء</div>
+      <div class="icon" data-text="أريد التنزه">🚗<br>أريد التنزه</div>
+      <div class="icon" data-text="أريد الحمام">🚻<br>أريد الحمام</div>
+      <div class="icon emergency" data-text="حالة طارئة">🚨<br>حالة طارئة</div>
+    </div>
+  </div>
+
+  <!-- Add icons from localStorage -->
+  <script>
+    window.onload = function () {
+      const container = document.getElementById("iconsContainer");
+      let icons = JSON.parse(localStorage.getItem("icons")) || [];
+
+      icons.forEach((icon, index) => {
+        let div = document.createElement("div");
+        div.className = "icon";
+        div.dataset.text = icon.text;
+        div.innerHTML = icon.emoji + "<br>" + icon.text;
+
+        // Speak text on click
+        div.addEventListener("click", () => {
+          let utterance = new SpeechSynthesisUtterance(icon.text);
+          speechSynthesis.speak(utterance);
+        });
+
+        // Remove icon button
+        let removeBtn = document.createElement("button");
+        removeBtn.textContent = "❌";
+        removeBtn.style.display = "block";
+        removeBtn.onclick = () => {
+          icons.splice(index, 1);
+          localStorage.setItem("icons", JSON.stringify(icons));
+          location.reload();
+        };
+
+        div.appendChild(removeBtn);
+        container.appendChild(div);
+      });
+    };
+  </script>
+
+  <!-- Settings from localStorage -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Dark Mode
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+      }
+
+      // Text Size
+      if (localStorage.getItem("textSize")) {
+        document.body.classList.add(`text-${localStorage.getItem("textSize")}`);
+      }
+
+      // Voice Control
+      if (localStorage.getItem("voiceControl") === "true") {
+        console.log("Voice control is enabled");
+        // You can add microphone feature here
+      }
+    });
+  </script>
+
+  <!-- External JS Libraries -->
+  <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

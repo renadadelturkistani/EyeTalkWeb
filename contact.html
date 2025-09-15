@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا - Eye Talk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="contact-page">
+    <!-- زر الرجوع -->
+    <a href="index.html" class="back-btn">⬅ رجوع</a>
+
+    <h2>تواصل معنا</h2>
+
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="الاسم" required />
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required />
+      <textarea id="message" placeholder="الرسالة" rows="4" required></textarea>
+
+      <p class="contact-note">
+        يسعدنا تواصلكم معنا في أي وقت! <br>
+        نحن هنا للإجابة على استفساراتكم ومساعدتكم بأسرع وقت ممكن.
+      </p>
+
+      <button type="submit">إرسال</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      // هنا ممكن تضيف إرسال البيانات للبريد أو Firebase أو API
+      alert("✅ تم إرسال رسالتك بنجاح!\n\n" + "الاسم: " + name + "\nالبريد: " + email + "\nالرسالة: " + message);
+
+      // تفريغ الحقول
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
