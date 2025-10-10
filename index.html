@@ -2,126 +2,59 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الصفحة الرئيسية - Eye Talk</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الرئيسية - EyeTalk</title>
+  <link rel="stylesheet" href="style.css"/>
+    <script src="https://api.gazerecorder.com/GazeCloudAPI.js"></script>
+
 </head>
 <body>
 
-  <!-- Header -->
   <header>
-    <div class="menu-toggle" onclick="toggleSidebar()">
-      <div></div>
-      <div></div>
-      <div></div>
-    </div>
-    <h1 class="page-title">الصفحة الرئيسية</h1>
-    <div class="logo">
-      <img src="logo.png" alt="Logo" id="main-logo" />
-    </div>
+    <span class="menu-toggle" aria-label="فتح القائمة">☰</span>
+    <h1 class="app-title">الصفحة الرئيسية</h1>
   </header>
 
-  <!-- Sidebar -->
-  <div class="sidebar" id="sidebar">
-    <div class="profile">
-      <img src="user.png" alt="User" />
-      <h3>القائمة</h3>
-    </div>
-    <ul>
-      <li><a href="#">الصفحة الرئيسية</a></li>
-      <li><a href="settings.html">الإعدادات</a></li>
-      <li><a href="about.html">عن التطبيق</a></li>
-      <li><a href="contact.html">تواصل معنا</a></li>
-    </ul>
-    <div class="actions">
-      <a href="manage.html">
-        <button class="add-icon">➕ إضافة أيقونات</button>
-      </a>
-      <button class="logout" onclick="window.location.href='login.html'">🔚 تسجيل خروج</button>
+  <!-- سايدبار -->
 
-      
-    </div>
-  </div>
 
-  <!-- Main content -->
-  <div class="main-content">
-    <h2 id="main-instruction">انظر إلى ما تريد قوله</h2>
+<aside id="sidebar" class="sidebar" aria-label="الشريط الجانبي">
+  <h2>القائمة</h2>
+  <nav>
+    <a href="index.html"> الرئيسية</a>
+    <a href="icons-edit.html"> تعديل الأيقونات</a>
+    <a href="settings.html"> الإعدادات</a>
+    <a href="profile.html"> الملف الشخصي</a> <!--  أضف هذا -->
+    <a href="about.html"> عن التطبيق</a>
+    <a href="contact.html"> تواصل</a>
+  </nav>
 
-    <!-- Camera & Eye Tracking Box -->
-    <div id="videoContainer">
-      <video id="webgazerVideo" autoplay muted playsinline></video>
-      <canvas id="overlay"></canvas>
-      <div id="gazeArrow">⬆️</div>
-    </div>
+  <hr style="opacity:.15;margin:14px 0">
 
-    <!-- Icons Section -->
-    <div id="iconsContainer">
-      <div class="icon" data-text="أريد الطعام">🍽️<br>أريد الطعام</div>
-      <div class="icon" data-text="أريد الماء">💧<br>أريد الماء</div>
-      <div class="icon" data-text="أريد التنزه">🚗<br>أريد التنزه</div>
-      <div class="icon" data-text="أريد الحمام">🚻<br>أريد الحمام</div>
-      <div class="icon emergency" data-text="حالة طارئة">🚨<br>حالة طارئة</div>
-    </div>
-  </div>
+  <button id="sb-sleep" class="side-btn"> تفعيل وضع الهدوء</button>
+  <button id="sb-wake"  class="side-btn" style="display:none">إلغاء وضع الهدوء</button>
+   <a class="danger-link" href="logout.html"> تسجيل خروج</a>
+</aside>
+<div id="overlay"></div>
 
-  <!-- Add icons from localStorage -->
-  <script>
-    window.onload = function () {
-      const container = document.getElementById("iconsContainer");
-      let icons = JSON.parse(localStorage.getItem("icons")) || [];
 
-      icons.forEach((icon, index) => {
-        let div = document.createElement("div");
-        div.className = "icon";
-        div.dataset.text = icon.text;
-        div.innerHTML = icon.emoji + "<br>" + icon.text;
+  <div id="overlay"></div>
 
-        // Speak text on click
-        div.addEventListener("click", () => {
-          let utterance = new SpeechSynthesisUtterance(icon.text);
-          speechSynthesis.speak(utterance);
-        });
+  <main class="page-wrap">
+    <h2 class="hero">التحكم بالنظر</h2>
 
-        // Remove icon button
-        let removeBtn = document.createElement("button");
-        removeBtn.textContent = "❌";
-        removeBtn.style.display = "block";
-        removeBtn.onclick = () => {
-          icons.splice(index, 1);
-          localStorage.setItem("icons", JSON.stringify(icons));
-          location.reload();
-        };
+    <!-- شبكة الآيقونات (يتم ملؤها من script.js) -->
+    <section id="iconsContainer"></section>
+  </main>
 
-        div.appendChild(removeBtn);
-        container.appendChild(div);
-      });
-    };
-  </script>
+  <div id="cursorDot"></div>
+  <button id="stopAlarm" type="button">إيقاف الطوارئ</button>
 
-  <!-- Settings from localStorage -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Dark Mode
-      if (localStorage.getItem("darkMode") === "true") {
-        document.body.classList.add("dark-mode");
-      }
+  <!-- Firebase + EmailJS (ضروري قبل script.js) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
-      // Text Size
-      if (localStorage.getItem("textSize")) {
-        document.body.classList.add(`text-${localStorage.getItem("textSize")}`);
-      }
-
-      // Voice Control
-      if (localStorage.getItem("voiceControl") === "true") {
-        console.log("Voice control is enabled");
-        // You can add microphone feature here
-      }
-    });
-  </script>
-
-  <!-- External JS Libraries -->
-  <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
   <script src="script.js"></script>
-
 </body>
 </html>

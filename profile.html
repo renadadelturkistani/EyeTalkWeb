@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الملف الشخصي</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+
+  <header>
+    <span class="menu-toggle" id="menuToggle">☰</span>
+    <h1>الملف الشخصي</h1>
+  </header>
+
+  <a href="home.html" class="back-fab" aria-label="رجوع">⟵</a>
+
+  <!--  سايدبار ثابت -->
+  <aside id="sidebar" class="sidebar" aria-label="الشريط الجانبي">
+    <h2>القائمة</h2>
+    <nav>
+      <a href="index.html"> الرئيسية</a>
+      <a href="icons-edit.html"> تعديل الأيقونات</a>
+      <a href="settings.html"> الإعدادات</a>
+      <a href="profile.html"> الملف الشخصي</a>
+      <a href="about.html">عن التطبيق</a>
+      <a href="contact.html"> تواصل</a>
+    </nav>
+    <hr style="opacity:.15;margin:14px 0">
+    <button class="side-btn" id="closeSidebar">إغلاق</button>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <div class="page-wrap">
+    <!-- بيانات الحساب (قراءة فقط) -->
+    <section class="card">
+      <h3 class="card-title">بيانات الحساب</h3>
+
+      <div style="display:grid;gap:10px;max-width:560px">
+        <label>
+          الاسم الكامل
+          <input id="uName" type="text" value="" readonly />
+        </label>
+
+        <label>
+          البريد الإلكتروني
+          <input id="uEmail" type="email" value="" readonly />
+        </label>
+
+        <label>
+          رقم الجوال
+          <input id="uPhone" type="tel" value="" readonly />
+        </label>
+
+        <small class="muted">هذه البيانات تُعرض من التخزين المحلي للتجربة. في الإنتاج تُجلب من الخادم.</small>
+      </div>
+    </section>
+
+    <!-- تغيير كلمة المرور -->
+    <section class="card">
+      <h3 class="card-title">تغيير كلمة المرور</h3>
+
+      <form id="pwdForm" style="display:grid;gap:12px;max-width:560px">
+        <label>
+          كلمة المرور الحالية
+          <input id="curPwd" type="password" autocomplete="current-password" required />
+        </label>
+
+        <label>
+          كلمة المرور الجديدة
+          <input id="newPwd" type="password" autocomplete="new-password" required />
+        </label>
+
+        <label>
+          تأكيد كلمة المرور الجديدة
+          <input id="newPwd2" type="password" autocomplete="new-password" required />
+        </label>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn" type="submit">حفظ التغيير</button>
+          <button class="btn" type="button" id="togglePwd">إظهار/إخفاء</button>
+        </div>
+
+        <small class="muted" id="pwdHint">الحد الأدنى 8 أحرف، وتضم رقمًا وحرفًا كبيرًا.</small>
+        <small class="muted" id="msg" style="display:none"></small>
+      </form>
+    </section>
+  </div>
+
+  <footer style="text-align:center; color:#94a3b8; margin:20px 0">© تطبيقك</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
